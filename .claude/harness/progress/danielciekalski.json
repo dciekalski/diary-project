@@ -9,6 +9,15 @@
       "commits": [
         "f9679ca91f46abd9097629badcd21f4ea9bea379"
       ]
+    },
+    {
+      "task": "FR011",
+      "at": "2026-11-30T16:49:37.872Z",
+      "route": "written",
+      "branch": "FR011-entry-list",
+      "commits": [
+        "3159094cf350a3e8c308e398ff9948461d295486"
+      ]
     }
   ]
 }

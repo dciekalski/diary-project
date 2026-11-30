@@ -20,33 +20,42 @@
 import EntryList from "./components/EntryList";
 
 const entries = [
+  {
+    id: 3,
+    title: 'Day inside',
+    date: '2026-11-28',
+    imageUrl: 'https://picsum.photos/id/300/640/360',
+    text: 'learning code'
+  },
 
-  {id : 1,
-  title : 'Day outside',
-  date : '2026-11-30',
-  imageUrl : 'https://picsum.photos/id/100/640/360',
-  text : 'yo whats up'},
+  {
+    id: 1,
+    title: 'Day outside',
+    date: '2026-11-30',
+    imageUrl: 'https://picsum.photos/id/100/640/360',
+    text: 'yo whats up'
+  },
 
-  {  id : 2,
-  title : 'Day somewhere',
-  date : '2026-11-29',
-  imageUrl : 'https://picsum.photos/id/200/640/360',
-  text : 'woop woop'},
+  {
+    id: 2,
+    title: 'Day somewhere',
+    date: '2026-11-29',
+    imageUrl: 'https://picsum.photos/id/200/640/360',
+    text: 'woop woop'
+  },
 
-  {id : 3,
-  title : 'Day inside',
-  date : '2026-11-28',
-  imageUrl : 'https://picsum.photos/id/300/640/360',
-  text : 'learning code'},
+
 ]
 
 
 export default function App() {
 
+  const sortedEntries = [...entries].sort((a, b) => b.date.localeCompare(a.date))
+
   return (
     <main>
       <h1>Personal Diary</h1>
-      <EntryList entries={entries}/>
+      <EntryList entries={sortedEntries} />
     </main>
   )
 }

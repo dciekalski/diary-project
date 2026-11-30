@@ -7,3 +7,18 @@
 // The entries, rendered newest first. The sorting is a comparator over dates —
 // the agent can write that part with you. Turning the sorted data into cards on
 // the page is the part that is yours.
+
+
+import EntryCard from "./EntryCard";
+
+const EntryList = ({ entries }) => {
+    return (
+        <div>
+            {
+                entries.map((entry) => (
+                    < EntryCard key={entry.id} entry={entry} />
+                ))
+            }
+        </div>);
+};
+export default EntryList;

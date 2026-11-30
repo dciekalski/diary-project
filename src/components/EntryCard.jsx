@@ -7,3 +7,19 @@
 // A single diary entry rendered as a card: its preview image, its date and its
 // title. Clicking it is what opens the detail modal (FR014), so this component
 // needs some way to say it was clicked.
+
+
+
+const EntryCard = ({entry}) => {
+    return (
+        <div>
+            <img src={entry.imageUrl} alt='Bild des Tagebucheintrags'/>
+
+            <p>{entry.date} </p>
+            <h3>
+                {entry.title}
+            </h3>
+        </div>
+    );
+};
+export default EntryCard;

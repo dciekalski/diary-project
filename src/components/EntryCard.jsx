@@ -10,9 +10,9 @@
 
 
 
-const EntryCard = ({entry}) => {
+const EntryCard = ({entry, setSelectedEntry}) => {
     return (
-        <div>
+        <div onClick={() => setSelectedEntry(entry)}>
             <img src={entry.imageUrl} alt='Bild des Tagebucheintrags'/>
 
             <p>{entry.date} </p>

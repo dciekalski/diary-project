@@ -19,6 +19,7 @@
 import { useState } from 'react'
 import EntryList from "./components/EntryList";
 import AddEntryModal from "./components/AddEntryModal";
+import ViewEntryModal from "./components/ViewEntryModal";
 
 const entries = [
   {
@@ -53,7 +54,10 @@ export default function App() {
 
   const [isAddOpen, setIsAddOpen] = useState(false);
 
+  const [selectedEntry, setSelectedEntry] = useState(null);
+
   const sortedEntries = [...entries].sort((a, b) => b.date.localeCompare(a.date))
+
 
   return (
     <main>
@@ -64,8 +68,8 @@ export default function App() {
         </button>
       </div>
       {isAddOpen && <AddEntryModal setIsAddOpen={setIsAddOpen} />}
-
-      <EntryList entries={sortedEntries} />
+      {selectedEntry && <ViewEntryModal setSelectedEntry={setSelectedEntry} entry={selectedEntry} />}
+      <EntryList entries={sortedEntries} setSelectedEntry={setSelectedEntry} />
     </main>
   )
 }

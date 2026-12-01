@@ -12,7 +12,9 @@ const AddEntryModal = ({ setIsAddOpen, setEntries }) => {
     };
     const handleSubmit = (e) => {
         e.preventDefault();
-
+        if (formData.date === '' || formData.title === '' || formData.imageUrl === '' || formData.text  === '') {
+        return;
+        };
         setEntries((prev) => [...prev, {
             id: Date.now(),
             date: formData.date,

@@ -11,12 +11,12 @@
 
 import EntryCard from "./EntryCard";
 
-const EntryList = ({ entries }) => {
+const EntryList = ({ entries, setSelectedEntry }) => {
     return (
         <div>
             {
                 entries.map((entry) => (
-                    < EntryCard key={entry.id} entry={entry} />
+                    < EntryCard key={entry.id} entry={entry} setSelectedEntry={setSelectedEntry}/>
                 ))
             }
         </div>);

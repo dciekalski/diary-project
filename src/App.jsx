@@ -21,7 +21,7 @@ import EntryList from "./components/EntryList";
 import AddEntryModal from "./components/AddEntryModal";
 import ViewEntryModal from "./components/ViewEntryModal";
 
-const entries = [
+const startEntries = [
   {
     id: 3,
     title: 'Day inside',
@@ -52,11 +52,15 @@ const entries = [
 
 export default function App() {
 
+  const [entries, setEntries] = useState(startEntries)
+
   const [isAddOpen, setIsAddOpen] = useState(false);
 
   const [selectedEntry, setSelectedEntry] = useState(null);
 
   const sortedEntries = [...entries].sort((a, b) => b.date.localeCompare(a.date))
+
+
 
 
   return (
@@ -67,7 +71,7 @@ export default function App() {
           Add Entry
         </button>
       </div>
-      {isAddOpen && <AddEntryModal setIsAddOpen={setIsAddOpen} />}
+      {isAddOpen && <AddEntryModal setIsAddOpen={setIsAddOpen} setEntries={setEntries} />}
       {selectedEntry && <ViewEntryModal setSelectedEntry={setSelectedEntry} entry={selectedEntry} />}
       <EntryList entries={sortedEntries} setSelectedEntry={setSelectedEntry} />
     </main>

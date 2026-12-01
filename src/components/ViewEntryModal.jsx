@@ -1,4 +1,5 @@
 const ViewEntryModal = ({ entry, setSelectedEntry }) => {
+
     return (
         <div>
             <img src={entry.imageUrl} alt='Bild des Tagebucheintrags' />

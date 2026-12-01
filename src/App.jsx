@@ -16,8 +16,9 @@
 // FR012 — Load entries on startup.
 // When the app first mounts, the entries already in localStorage are read and
 // rendered. A refresh should show the same diary, not an empty one.
-
+import { useState } from 'react'
 import EntryList from "./components/EntryList";
+import AddEntryModal from "./components/AddEntryModal";
 
 const entries = [
   {
@@ -50,11 +51,20 @@ const entries = [
 
 export default function App() {
 
+  const [isAddOpen, setIsAddOpen] = useState(false);
+
   const sortedEntries = [...entries].sort((a, b) => b.date.localeCompare(a.date))
 
   return (
     <main>
       <h1>Personal Diary</h1>
+      <div>
+        <button onClick={() => setIsAddOpen(true)}>
+          Add Entry
+        </button>
+      </div>
+      {isAddOpen && <AddEntryModal setIsAddOpen={setIsAddOpen} />}
+
       <EntryList entries={sortedEntries} />
     </main>
   )

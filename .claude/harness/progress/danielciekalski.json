@@ -18,6 +18,15 @@
       "commits": [
         "3159094cf350a3e8c308e398ff9948461d295486"
       ]
+    },
+    {
+      "task": "FR006",
+      "at": "2026-12-01T10:22:35.570Z",
+      "route": "written",
+      "branch": "FR006-add-entry-button",
+      "commits": [
+        "24a1bd10ab61e9cb00077e8c871a540ce804aaeb"
+      ]
     }
   ]
 }
